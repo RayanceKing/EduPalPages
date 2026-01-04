@@ -426,3 +426,52 @@ width: 70%;
     font-weight: bold;
     margin-right: 5px;
 }
+
+/* --- 9. 备案信息自适应样式 --- */
+
+/* 备案信息容器基础样式 */
+.beian-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* 核心：允许子元素在空间不足时换行 */
+    gap: 15px 30px;  /* 设置行间距为 15px，列间距为 30px */
+    margin-top: 20px;
+    padding: 0 10px;
+}
+
+/* 链接基础样式 */
+.beian-info a {
+    font-size: 12px;
+    color: var(--apple-light-text-color);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    white-space: nowrap; /* 防止备案号内部文字换行 */
+    transition: color 0.2s ease;
+}
+
+.beian-info a:hover {
+    color: var(--apple-text-color); /* 悬停时颜色加深 */
+}
+
+/* 公安备案图标间距微调 */
+.beian-info img {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+/* 响应式媒体查询：针对手机端优化 */
+@media (max-width: 600px) {
+    .beian-info {
+        flex-direction: column; /* 手机端强制垂直堆叠 */
+        gap: 12px;              /* 缩减垂直间距 */
+    }
+    
+    .beian-info a {
+        font-size: 11px;        /* 手机端字体略微缩小 */
+        justify-content: center; /* 确保内容在垂直模式下依然水平居中 */
+    }
+}
